@@ -1,0 +1,158 @@
+{
+  "portals": [
+    {
+      "id": "remoteok",
+      "name": "Remote OK",
+      "type": "json_api",
+      "url": "https://remoteok.com/api?tag=frontend",
+      "category": "Remote Global",
+      "use_scraper_api": false
+    },
+    {
+      "id": "weworkremotely",
+      "name": "We Work Remotely",
+      "type": "rss_or_html",
+      "url": "https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss",
+      "category": "Remote Global",
+      "use_scraper_api": false
+    },
+    {
+      "id": "getonbrd",
+      "name": "Get on Board",
+      "type": "html_scraper",
+      "url": "https://www.getonbrd.com/jobs/programming/frontend?remote=true",
+      "category": "Latam & Remote",
+      "use_scraper_api": true,
+      "render": false
+    },
+    {
+      "id": "himalayas",
+      "name": "Himalayas",
+      "type": "html_scraper",
+      "url": "https://himalayas.app/jobs/frontend",
+      "category": "Remote Global",
+      "use_scraper_api": true,
+      "render": false
+    },
+    {
+      "id": "torre",
+      "name": "Torre.ai",
+      "type": "html_scraper",
+      "url": "https://torre.ai/jobs?q=frontend",
+      "category": "Latam & Remote",
+      "use_scraper_api": true,
+      "render": true
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn Jobs",
+      "type": "html_scraper",
+      "url": "https://www.linkedin.com/jobs/search?keywords=Frontend%20Developer&location=Colombia&f_TPR=r604800&f_WT=2",
+      "category": "Colombia & Remote",
+      "use_scraper_api": true,
+      "country_code": "co",
+      "render": false
+    },
+    {
+      "id": "indeed",
+      "name": "Indeed",
+      "type": "html_scraper",
+      "url": "https://co.indeed.com/jobs?q=Frontend+Developer&fromage=7",
+      "category": "Colombia & Latam",
+      "use_scraper_api": true,
+      "country_code": "co",
+      "render": false
+    },
+    {
+      "id": "computrabajo",
+      "name": "Computrabajo",
+      "type": "html_scraper",
+      "url": "https://co.computrabajo.com/trabajo-de-frontend",
+      "category": "Colombia",
+      "use_scraper_api": true,
+      "country_code": "co",
+      "render": false
+    },
+    {
+      "id": "elempleo",
+      "name": "elempleo.com",
+      "type": "html_scraper",
+      "url": "https://www.elempleo.com/co/ofertas-empleo/frontend",
+      "category": "Colombia",
+      "use_scraper_api": true,
+      "country_code": "co",
+      "render": false
+    },
+    {
+      "id": "wellfound",
+      "name": "Wellfound (AngelList)",
+      "type": "html_scraper",
+      "url": "https://wellfound.com/role/l/frontend-developer/remote",
+      "category": "Startups & Tech",
+      "use_scraper_api": true,
+      "render": true
+    }
+  ],
+  "companies": [
+    {
+      "name": "Mercado Libre",
+      "careers_url": "https://mercadolibre.eightfold.ai/careers?query=frontend",
+      "use_scraper_api": true,
+      "render": true
+    },
+    {
+      "name": "Rappi",
+      "careers_url": "https://jobs.lever.co/rappi?query=frontend",
+      "use_scraper_api": true,
+      "render": false
+    },
+    {
+      "name": "Globant",
+      "careers_url": "https://career.globant.com/en/search/?q=Frontend",
+      "use_scraper_api": true,
+      "render": true
+    },
+    {
+      "name": "Bancolombia",
+      "careers_url": "https://empleo.bancolombia.com/search/?q=frontend",
+      "use_scraper_api": true,
+      "render": true
+    },
+    {
+      "name": "Nubank",
+      "careers_url": "https://boards.greenhouse.io/nubank",
+      "use_scraper_api": true,
+      "render": false
+    },
+    {
+      "name": "Endava",
+      "careers_url": "https://www.endava.com/careers?q=Frontend",
+      "use_scraper_api": true,
+      "render": true
+    },
+    {
+      "name": "Bold",
+      "careers_url": "https://jobs.lever.co/bold?query=frontend",
+      "use_scraper_api": true,
+      "render": false
+    },
+    {
+      "name": "Pragma",
+      "careers_url": "https://pragma.com.co/trabaja-con-nosotros",
+      "use_scraper_api": true,
+      "render": true
+    },
+    {
+      "name": "Perficient Latin America",
+      "careers_url": "https://www.perficient.com/careers/search-jobs?q=Frontend",
+      "use_scraper_api": true,
+      "render": true
+    },
+    {
+      "name": "Platzi",
+      "careers_url": "https://jobs.lever.co/platzi",
+      "use_scraper_api": true,
+      "render": false
+    }
+  ]
+}

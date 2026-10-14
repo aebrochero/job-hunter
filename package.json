@@ -1,0 +1,30 @@
+{
+  "name": "job-hunter-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "preinstall": "npx --yes only-allow pnpm",
+    "start": "node run.js",
+    "tailor": "node scripts/tailor-single-offer.js",
+    "build:cv": "node scripts/build-perfect-ats-docx.js",
+    "test": "node scripts/self-check.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.11.2",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.11.2",
+  "type": "module",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "docx": "^9.11.0",
+    "dotenv": "^18.0.7"
+  }
+}
