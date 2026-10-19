@@ -78,9 +78,13 @@ ${rawContent.slice(0, 30000)}
 === INSTRUCCIONES ===
 1. Extrae hasta un máximo de ${limit} vacantes reales encontradas en el texto.
 2. Descarta ofertas no relacionadas (ventas, marketing, backend exclusivo Java/C#, diseño UI puro).
-3. Para cada vacante, calcula un puntaje de afinidad (match_score de 0 a 100) evaluando los requisitos contra las fortalezas de Andrés (Senior Frontend, React 19, Next.js 16 App Router, TypeScript 6, Tailwind CSS 4, BFF con Go, AWS/GCP, accesibilidad WCAG 2.1 AA, inglés C1 avanzado).
-4. Identifica las palabras clave ATS críticas que el filtro del empleador exigirá.
-5. Devuelve ÚNICAMENTE un array JSON con el siguiente esquema:
+3. HARD GATES (FILTROS PREVIOS OBLIGATORIOS):
+   - Eligibility Gate: Andrés reside en Colombia y está disponible para Remoto Global o Relocalización. Si la oferta exige taxativamente ciudadanía extranjera estricta o clearance sin patrocinio (ej: "US Citizen only", "Active security clearance required", "Only EU residents"), clasifica "eligibility_gate": "FAIL". Si admite remoto internacional, Colombia o patrocina, clasifica "PASS".
+   - Language Gate: Andrés domina Español (Nativo) e Inglés (C1 Avanzado). Si la oferta exige un idioma no dominado (Alemán, Francés, etc.), clasifica "language_gate": "FAIL". Si requiere Inglés o Español, clasifica "PASS".
+   - Si cualquiera de los Hard Gates es FAIL, el "match_score" no debe superar 35 y se debe advertir en "hard_gate_note".
+4. Para cada vacante viable, calcula un puntaje de afinidad (match_score de 0 a 100) evaluando los requisitos contra las fortalezas de Andrés (Senior Frontend, React 19, Next.js 16 App Router, TypeScript 6, Tailwind CSS 4, BFF con Go, AWS/GCP, accesibilidad WCAG 2.1 AA, inglés C1 avanzado).
+5. Identifica las palabras clave ATS críticas que el filtro del empleador exigirá.
+6. Devuelve ÚNICAMENTE un array JSON con el siguiente esquema:
 
 [
   {
@@ -92,6 +96,9 @@ ${rawContent.slice(0, 30000)}
     "experience_required": "Años o nivel requerido",
     "tech_stack": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     "ats_keywords": ["palabras clave indispensables"],
+    "eligibility_gate": "PASS" | "FAIL" | "FLAG",
+    "language_gate": "PASS" | "FAIL" | "FLAG",
+    "hard_gate_note": null,
     "match_score": 90,
     "match_rationale": "Breve explicación de por qué encaja",
     "missing_skills": ["Cualquier tecnología o requerimiento secundario a considerar"],
@@ -138,12 +145,17 @@ Modalidad: ${job.modality || 'Remoto'}
 - Análisis & Gobernanza: +2 años liderando Matrices de Calidad y Riesgo (-35% defectos), auditorías, ADRs, SCRUM con Taiga y GitLab MRs.
 - Idiomas: Inglés C1 Bilingüe y Español nativo.
 
+=== FACTUAL GROUNDING AUDIT (AUDITORÍA ANTI-ALUCINACIONES) ===
+1. PROHIBICIÓN TOTAL DE INVENTAR EXPERIENCIA: Todas las afirmaciones, métricas, proyectos y cargos deben provenir estrictamente de la experiencia real de Andrés y sus repositorios documentados arriba.
+2. CERO FALSAS MÉTRICAS: No inventes porcentajes o números que no estén en la descripción.
+3. ALINEACIÓN HONESTA: Destaca, reordena y enfatiza las tecnologías reales que coinciden con la vacante (${job.tech_stack?.join(', ')}), conectándolas con los proyectos reales (ej. Sofia Plus, admin-betowa).
+
 === TAREA DE ADAPTACIÓN ATS ===
-Genera una adaptación quirúrgica del CV para que obtenga puntuación de afinidad del 99% en el ATS del empleador.
+Genera una adaptación quirúrgica del CV para que obtenga puntuación de afinidad del 99% en el ATS del empleador sin violar el anclaje fáctico.
 
 Reglas:
 1. "tailored_subtitle": Subtítulo conciso de 1 línea con el rol objetivo y las 4-5 tecnologías clave de la oferta (Ej: "Senior Frontend Developer | Next.js 16 • React 19 • TypeScript • AWS Cloud").
-2. "tailored_profile_paragraphs": Un párrafo consolidado de 90-120 palabras que presente a Andrés como la solución directa para ${job.company}. Debe incluir naturalmente las tecnologías requeridas (${job.tech_stack?.join(', ')}) y conectar con sus logros de Sofia Plus (5M+ usuarios), BFF en Go, o Cloud según lo que pida la oferta.
+2. "tailored_profile_paragraphs": Un párrafo consolidado de 90-120 palabras que presente a Andrés como la solución directa para ${job.company}. Debe incluir naturalmente las tecnologías requeridas (${job.tech_stack?.join(', ')}) y conectar con sus logros reales de Sofia Plus (5M+ usuarios), BFF en Go, o Cloud según lo que pida la oferta.
    - Si la oferta es en inglés o internacional, redacta el summary en INGLÉS.
    - Si la oferta es 100% en español, redacta el summary en ESPAÑOL.
 3. "highlighted_skills": Objeto reordenando el stack de frontend para destacar primero las tecnologías que pide la oferta.
@@ -154,7 +166,8 @@ Devuelve un JSON estrictamente con esta estructura:
   "tailored_profile_paragraphs": [
     "Mechatronics Engineer and Senior Frontend Developer with +3 years of enterprise frontend engineering..."
   ],
-  "top_ats_keywords_injected": ["keyword1", "keyword2", "keyword3"]
+  "top_ats_keywords_injected": ["keyword1", "keyword2", "keyword3"],
+  "grounding_check_passed": true
 }
 `;
 
