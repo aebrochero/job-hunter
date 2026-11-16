@@ -1,0 +1,107 @@
+cv:
+  name: Andrés Eduardo Brochero Álvarez
+  location: Pereira, Risaralda, Colombia (Open to Remote, Hybrid & On-site)
+  email: aebrochero@utp.edu.co
+  phone: "+573125086035"
+  website: https://github.com/aebrochero
+  social_networks:
+    - network: LinkedIn
+      username: aebrochero
+    - network: GitHub
+      username: aebrochero
+
+  sections:
+    professional_summary:
+      - "Frontend & Full Stack Developer (Mechatronics Engineer) and AI Supervisor & Analyst with 4+ years of software engineering experience, specializing in building modern, accessible, responsive, and high-performance web applications. Core expertise in Next.js (App Router, Server Actions, SSR), React.js, TypeScript, and Tailwind CSS, with a strong emphasis on modular component architecture, web accessibility (WCAG 2.2), and performance optimization. Brings 1.5 years of specialized experience in AI Agents, Custom Agent Skills, Cursor, and Google Antigravity, acting as an AI Supervisor & Analyst applying engineering best practices and Spec-Driven Development (SDD). Proven track record building REST APIs, BFF layers, and server-side logic using Node.js, Server Actions, and PHP with PostgreSQL and MySQL, backed by 3 years of experience using Postman and Insomnia for API request testing, 2 years in Moodle LMS and GLPI ITSM, extensive IT & Software Programming Ticket Resolution (User Stories [US] & Issues [IS]), Playwright/Vitest/Jest testing, and 1 year of Cloud & Infrastructure engineering on GCP and AWS. Bilingual in Spanish (Native) and English (Full Professional Proficiency)."
+
+    core_technical_&_professional_skills:
+      - label: Frontend Engineering (Core Focus)
+        details: "Next.js (App Router, Server Actions, Route Handlers, SSR/SSG), React.js, TypeScript, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, Framer Motion, Figma, Responsive Web Design, Modular Component Architecture."
+      - label: AI Agents, SDD & Agentic Engineering (1.5 Years)
+        details: "AI Supervisor & Analyst, Spec-Driven Development (SDD), AI Agents Orchestration, Custom Agent Skills Authoring, Cursor IDE, Google Antigravity, Google Gemini API Integration, AI Code Auditing & Best Practices."
+      - label: Full Stack, Backend, Databases & API Testing
+        details: "Node.js, REST APIs, Web Services API, Backend-For-Frontend (BFF), Postman & Insomnia (3 Years — API Request Testing, Payload & Auth Debugging), PostgreSQL, MySQL, PhpMyAdmin, PHP."
+      - label: LMS, ITSM & Ticket Resolution (US / IS)
+        details: "Moodle LMS & GLPI IT Service Management (2 Years — Custom Plugins, Modules & Administration), IT & Software Programming Ticket Resolution, User Stories (US) & Issues (IS) Lifecycle Management."
+      - label: Testing, Quality & Accessibility (a11y)
+        details: "Playwright (End-to-End Testing), Vitest, Jest, React Testing Library, Web Accessibility (WCAG 2.2 Compliance), Core Web Vitals Optimization, Zod Schema Validation, DOMPurify Sanitization."
+      - label: Cloud, DevOps & Languages
+        details: "Google Cloud Platform (GCP), Amazon Web Services (AWS) (1 Year), Docker, GitLab CI/CD, Linux, Nginx, WordPress, ScraperAPI, PowerShell, Cronjobs | Languages: Spanish (Native), English (Full Professional Proficiency) | Secondary Email: andresaws9401@gmail.com"
+
+    professional_experience:
+      - company: Servicio Nacional de Aprendizaje (SENA)
+        position: Frontend Developer & AI / SDD Workflow Specialist
+        location: Dosquebradas, Risaralda, Colombia
+        start_date: 2025-02
+        end_date: present
+        summary: "Frontend Developer on the engineering team building the Betowa ecosystem (SENA / Sofia Plus national platform), contributing to three mission-critical web applications: Oferta Sofia Plus, Admin Betowa, and Selección Betowa. Stack: Next.js, React.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL, Cursor, Antigravity, AI Agents & Skills, SDD, Postman, Insomnia, Playwright, Vitest, Jest."
+        highlights:
+          - "**Modern Frontend Architecture:** Built responsive, accessible, and high-performance web applications using Next.js (App Router, Server Actions, SSR), React.js, TypeScript, and Tailwind CSS with modular component architecture."
+          - "**AI Supervision, Agentic Workflows & Spec-Driven Development (SDD) (1.5 Years Exp.):** Acted as AI Supervisor & Analyst leveraging Cursor, Google Antigravity, AI Agents, and custom Agent Skills under Spec-Driven Development (SDD) methodology to accelerate feature delivery while enforcing strict architectural, security, and clean-code best practices."
+          - "**Oferta Sofia Plus (Public Educational Offer & Student Enrollment):** Developed public catalog search, course discovery, registration workflows, secure authentication integration, and document processing with strict input validation (Zod) and XSS sanitization (DOMPurify)."
+          - "**Admin Betowa (Back-Office Administration Portal):** Created modular administrative dashboards, interactive data tables, rich-text document management (Lexical & TipTap), and granular role-based access controls (RBAC)."
+          - "**Selección Betowa (Applicant Examination & Assessment Engine):** Implemented a resilient, timed 20-question evaluation engine with real-time state management and fluid animations (Framer Motion) for high-concurrency nationwide applicant testing."
+          - "**User Stories (US), Issues (IS) & API Testing (Postman / Insomnia):** Delivered end-to-end programming tickets across Agile sprints—implementing User Stories (US) and resolving technical Issues (IS)/bugs—while executing rigorous REST API request testing and contract verification with Postman and Insomnia (3 years total experience)."
+          - "**Accessibility (WCAG 2.2), Automated Testing & CI/CD:** Ensured WCAG 2.2 accessibility compliance and optimized Core Web Vitals; implemented automated E2E tests using Playwright and component tests with Vitest, Jest, and Testing Library; connected Node.js Server Actions and REST APIs with PostgreSQL via GitLab CI/CD."
+
+      - company: Servicio Nacional de Aprendizaje (SENA)
+        position: Backend Developer (Desarrollador de Back-End)
+        location: Dosquebradas, Risaralda, Colombia
+        start_date: 2024-02
+        end_date: 2024-12
+        summary: "Backend software engineer responsible for the development, customization, and database maintenance of the institutional LMS Zajuna platform. Stack: PHP, Moodle (2 Years exp.), PostgreSQL, Postman/Insomnia, AI-Assisted Development, Data Analytics, Technical Documentation."
+        highlights:
+          - "**Moodle LMS Plugins & Modules (Zajuna):** Designed, developed, and maintained custom plugins and new functional modules for the LMS Zajuna learning management platform using PHP and Moodle architecture (part of 2 years of specialized Moodle & GLPI experience)."
+          - "**Programming Ticket Resolution (US & IS) & API Verification:** Resolved backend programming tickets, functional User Stories (US), and production Issues (IS), testing web service endpoints and payloads with Postman and Insomnia."
+          - "**Academic Data Analysis & PostgreSQL Management:** Engineered web modules and reporting interfaces for instructor/learner analytics; managed and optimized PostgreSQL relational databases alongside technical documentation."
+
+      - company: Servitel
+        position: Software Developer (Desarrollador de Software)
+        location: Pereira, Risaralda, Colombia (Remote)
+        start_date: 2021-03
+        end_date: 2024-02
+        summary: "Full-cycle Software Developer and infrastructure administrator managing client applications, relational databases, ITSM platforms, and cloud/development servers. Stack: PHP, MySQL, PhpMyAdmin, GLPI & Moodle (2 Years), Postman/Insomnia (3 Years), Google Cloud Platform (GCP), WordPress."
+        highlights:
+          - "**Software Development & API Request Testing (Postman / Insomnia):** Developed and maintained web applications and backend business logic in PHP, utilizing Postman and Insomnia to test HTTP requests, webhooks, and third-party API integrations."
+          - "**ITSM (GLPI), Moodle & Ticket Resolution (IT / Programming US & IS):** Implemented, configured, and administered GLPI IT Service Management and Moodle environments (2 years of experience), leading end-to-end resolution of IT infrastructure tickets, software programming Issues (IS), and client User Stories (US)."
+          - "**Database Administration (MySQL):** Executed ongoing database administration, query optimization, backups, and schema maintenance for client MySQL databases utilizing PhpMyAdmin."
+          - "**Cloud & Development Server Administration:** Administered development servers and Google Cloud infrastructure, overseeing deployment pipelines, hosting environments, and corporate/client web portals via WordPress."
+
+      - company: Coppel S.A. de C.V.
+        position: Assistant Manager (Gerente Asistente)
+        location: Mexico City, Mexico
+        start_date: 2017-08
+        end_date: 2019-04
+        highlights:
+          - "Directed goal-oriented retail operations under high-pressure environments, leading staff training and retention, inventory shrinkage control, sales supervision, and customer satisfaction."
+
+      - company: Universidad Tecnológica de Pereira (UTP)
+        position: IT Lab Monitor (Monitor)
+        location: Pereira, Risaralda, Colombia
+        start_date: 2014-08
+        end_date: 2016-06
+        highlights:
+          - "Managed computer systems laboratories and IT educational resources supporting university faculty and students."
+
+    featured_technical_projects:
+      - name: Job Hunter & ATS Tailor Automation
+        start_date: 2026-09
+        end_date: present
+        highlights:
+          - "Automated job prospecting and ATS tailoring platform built with Spec-Driven Development (SDD), AI Agents & Custom Skills, Node.js (ES Modules), ScraperAPI (anti-bot extraction), Google Gemini API (AI scoring & keyword matching), dynamic .docx generation, and automated cron scheduling."
+
+    education:
+      - institution: Universidad Tecnológica de Pereira (UTP)
+        area: Mechatronics Engineering (Ingeniero en Mecatrónica)
+        degree: B.S.
+        location: Risaralda, Colombia
+        start_date: 2011
+        end_date: 2016
+        highlights:
+          - "Engineering by propaedeutic cycles integrating electrical, electronics, mechanical, and software engineering principles for complex problem solving and technological innovation."
+
+    ats_keyword_bank:
+      - "[ATS KEYWORDS]: Next.js, React.js, TypeScript, JavaScript, Node.js, PostgreSQL, Tailwind CSS, HTML5, CSS3, App Router, Server Actions, SSR, AI Agents (1.5 Years), Agent Skills, Cursor, Google Antigravity, AI Supervisor & Analyst, Spec-Driven Development (SDD), REST APIs, Web Services API, Postman (3 Years), Insomnia (3 Years), API Testing, Moodle (2 Years), GLPI (2 Years), IT & Programming Ticket Resolution, User Stories (US), Issues (IS), Playwright, Vitest, Jest, React Testing Library, WCAG 2.2 Accessibility, Figma, Framer Motion, Zod, DOMPurify, Lexical, TipTap, PHP, MySQL, PhpMyAdmin, Google Cloud Platform (GCP), Amazon Web Services (AWS), Docker, GitLab CI/CD, Linux, PowerShell, Cronjobs, Google Gemini API, ScraperAPI, Full Stack Development, Technical Documentation, Bilingual English."
+
+design:
+  theme: engineeringresumes
