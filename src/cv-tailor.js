@@ -20,7 +20,7 @@ export class CvTailor {
     }
 
     const customSubtitle = tailoredData.tailored_subtitle ||
-      `Senior Frontend Developer | Next.js • React 19 • TypeScript • Cloud (AWS/GCP)`;
+      `Frontend Developer | Next.js, React, TypeScript, Tailwind CSS | Full Stack with Node.js & PostgreSQL | Testing (Playwright) | Cloud (AWS/GCP)`;
 
     const paragraphs = tailoredData.tailored_profile_paragraphs || [];
     const customSummary = Array.isArray(paragraphs) ? paragraphs.join(' ') : paragraphs;
@@ -58,12 +58,12 @@ export class CvTailor {
     const outputPath = path.join(outputDir, filename);
 
     const fullContent =
-      `ASUNTO RECOMENDADO: ${coverLetterData.subject || `Application: ${job.title} - Andrés Eduardo Brochero`}\n\n` +
+      `ASUNTO RECOMENDADO: ${coverLetterData.subject || `Application: ${job.title} - Andrés Eduardo Brochero Álvarez`}\n\n` +
       `EMPRESA: ${job.company}\n` +
       `PUESTO: ${job.title}\n` +
       `FECHA: ${new Date().toLocaleDateString('es-CO')}\n` +
-      `CANDIDATO: Andrés Eduardo Brochero (Senior Frontend Developer | English C1)\n` +
-      `CONTACTO: +57 312 508 6035 | andresaws9401@gmail.com | https://github.com/aebrochero\n` +
+      `CANDIDATO: Andrés Eduardo Brochero Álvarez (Frontend & Full Stack Developer)\n` +
+      `CONTACTO: +57 312 508 6035 | aebrochero@utp.edu.co | https://www.linkedin.com/in/aebrochero/ | https://github.com/aebrochero\n` +
       `--------------------------------------------------------------------------------\n\n` +
       `${coverLetterData.content}\n`;
 

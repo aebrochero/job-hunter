@@ -40,7 +40,7 @@ export class JobReporter {
     for (const job of highMatches) {
       md += `### ${job.company} - ${job.title} (Match: ${job.match_score}%)\n`;
       if (job.url) md += `🔗 **Enlace:** ${job.url}\n\n`;
-      md += `- **¿Por qué encaja con Sergio?:** ${job.match_rationale || 'Alta afinidad técnica en React/Next/Mobile'}\n`;
+      md += `- **¿Por qué encaja con Andrés?:** ${job.match_rationale || 'Alta afinidad técnica en Next.js/React/TypeScript/Full Stack'}\n`;
       md += `- **Keywords ATS inyectadas en el CV:** \`${(job.ats_keywords || []).join('`, `')}\`\n`;
       if (job.missing_skills && job.missing_skills.length > 0) {
         md += `- **Puntos a repasar para la entrevista:** ${job.missing_skills.join(', ')}\n`;
@@ -59,7 +59,7 @@ export class JobReporter {
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Reporte de Vacantes - Sergio Morales</title>
+  <title>Reporte de Vacantes - Andrés Eduardo Brochero Álvarez</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 2rem; }
     .container { max-width: 1100px; margin: 0 auto; }
@@ -86,7 +86,7 @@ export class JobReporter {
   <div class="container">
     <header>
       <h1>🎯 Reporte Semanal de Oportunidades ATS</h1>
-      <p>Candidato: <strong>Sergio Alejandro Morales Cuesta</strong> | Fecha: <strong>${dateStr}</strong></p>
+      <p>Candidato: <strong>Andrés Eduardo Brochero Álvarez</strong> | Fecha: <strong>${dateStr}</strong></p>
       <div class="stats">
         <div class="stat-card"><div>Total Escaneadas</div><div class="stat-val">${jobsProcessed.length}</div></div>
         <div class="stat-card"><div>Afinidad Alta (≥ ${minMatchScore}%)</div><div class="stat-val">${highMatches.length}</div></div>

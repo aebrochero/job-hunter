@@ -1,15 +1,20 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildAndresAtsDocx } from './build-perfect-ats-docx.js';
 import { Packer } from 'docx';
 import { JobScraper } from '../src/scraper.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 async function testSuite() {
-  console.log('🧪 Ejecutando auditoría de self-check Ponytail...');
+  console.log('🧪 Ejecutando auditoría de self-check...');
 
   // 1. Validar que el generador de DOCX construye un documento válido
   const doc = buildAndresAtsDocx({
-    customSubtitle: 'Senior Frontend Developer | Next.js 16 • React 19 • Cloud',
+    customSubtitle: 'Frontend Developer | Next.js • React • TypeScript • Node.js & PostgreSQL',
     customSummary: 'Test customized summary for automated verification.',
   });
   const buffer = await Packer.toBuffer(doc);
@@ -36,12 +41,14 @@ async function testSuite() {
   assert.ok(clean.includes('Senior Frontend Engineer'), 'Debe conservar enlaces relevantes');
   console.log('  ✓ Scraper HTML Cleaner: OK (remueve scripts/basura y conserva ofertas)');
 
-  // 3. Validar perfil y repositorios
-  const profile = JSON.parse(fs.readFileSync('config/profile.json', 'utf-8'));
-  assert.strictEqual(profile.name, 'Andrés Eduardo Brochero');
+  // 3. Validar perfil y archivo base DOCX
+  const profilePath = path.resolve(__dirname, '..', 'config', 'profile.json');
+  const baseCvPath = path.resolve(__dirname, '..', 'base_cv', 'CV_ATS_Base.docx');
+  const profile = JSON.parse(fs.readFileSync(profilePath, 'utf-8'));
+  assert.strictEqual(profile.name, 'Andrés Eduardo Brochero Álvarez');
   assert.ok(profile.core_tech_stack.length > 10, 'Debe incluir stack técnico completo');
-  assert.ok(fs.existsSync(profile.frontend_repositories_root), 'La ruta de repositorios debe existir');
-  console.log('  ✓ Configuración de Perfil y Rutas: OK');
+  assert.ok(fs.existsSync(baseCvPath), 'El archivo base CV_ATS_Base.docx debe existir');
+  console.log('  ✓ Configuración de Perfil y CV Base: OK');
 
   console.log('✅ Todos los checks pasaron exitosamente.');
 }

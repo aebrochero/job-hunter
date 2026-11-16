@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "preinstall": "npx --yes only-allow pnpm",
+    "preinstall": "node -e \"if (!/pnpm/.test(process.env.npm_execpath || '')) { console.error('Este proyecto requiere pnpm.'); process.exit(1); }\"",
     "start": "node run.js",
     "tailor": "node scripts/tailor-single-offer.js",
     "build:cv": "node scripts/build-perfect-ats-docx.js",

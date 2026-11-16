@@ -129,30 +129,32 @@ Stack requerido: ${job.tech_stack?.join(', ')}
 Palabras clave ATS: ${job.ats_keywords?.join(', ')}
 Modalidad: ${job.modality || 'Remoto'}
 
-=== REPOSITORIOS Y EXPERIENCIA REAL DE ANDRÉS (Ubicados en C:\\Users\\User\\Documents\\proyects\\btw_repo_config_installer-main\\proyectos\\frontend) ===
-- admin-betowa: Next.js 16, React 19, Go microservices BFF (identity_service, matricula_service), RBAC (AuthGuard, HasPermission), Lexical rich text, Playwright E2E, 85%+ coverage.
-- oferta-sofiaplus: Next.js 16, React 19, Tailwind CSS 4, Zod, DOMPurify, Turbopack, Motor de Lengua de Señas Colombiana (LSC) WCAG 2.1 AA, millones de usuarios concurrentes.
-- seleccion-betowa: Next.js 16, React 19, Framer Motion 12, motor de exámenes en tiempo real, máquina de estados con anti-tampering.
-- libs/btw_web_lib_auth: Librería TypeScript zero-dependency (tsup, Vitest), Web Cryptography API, token obfuscation, session sync multiapp bajo Nginx.
-- Cloud & Infraestructura: 1 año en AWS (EC2, S3, CloudFront, IAM) y GCP (Compute Engine, Cloud Run), Nginx reverse proxy, Docker multi-stage.
-- Análisis & Gobernanza: +2 años liderando Matrices de Calidad y Riesgo (-35% defectos), auditorías, ADRs, SCRUM con Taiga y GitLab MRs.
-- Idiomas: Inglés C1 Bilingüe y Español nativo.
+=== EXPERIENCIA PROFESIONAL REAL DE ANDRÉS (LinkedIn: https://www.linkedin.com/in/aebrochero/) ===
+- Frontend Developer en SENA (Feb 2025 – Actualidad): Ecosistema Betowa / Sofia Plus:
+  * Oferta Sofia Plus: búsqueda pública de catálogo, flujos de inscripción, autenticación segura, validación con Zod y sanitización DOMPurify.
+  * Admin Betowa: dashboards administrativos modulares, tablas de datos, editores rich-text (Lexical & TipTap) y control de acceso basado en roles (RBAC).
+  * Selección Betowa: motor de evaluación cronometrado de 20 preguntas con estado en tiempo real y animaciones fluidas (Framer Motion).
+  * Accesibilidad WCAG 2.2, Core Web Vitals, pruebas E2E con Playwright, Vitest/Jest/Testing Library, GitLab CI/CD, e integración Full Stack con Node.js Server Actions, REST APIs y PostgreSQL.
+- Desarrollador Back-End en SENA (Feb 2024 – Dic 2024): Plataforma LMS Zajuna (creación de plugins y módulos en PHP/Moodle, desarrollo web de análisis de datos para instructores y aprendices, bases de datos PostgreSQL y documentación técnica).
+- Desarrollador de Software en Servitel (Mar 2021 – Feb 2024, 3 años): Desarrollo PHP, administración de bases de datos MySQL (PhpMyAdmin), implementación de GLPI, administración de servidores de desarrollo e infraestructura en Google Cloud (GCP) y portales WordPress.
+- Educación: Ingeniero en Mecatrónica — Universidad Tecnológica de Pereira (UTP).
+- Idiomas: Español (Nativo) e Inglés (Competencia profesional completa).
 
 === TAREA DE ADAPTACIÓN ATS ===
 Genera una adaptación quirúrgica del CV para que obtenga puntuación de afinidad del 99% en el ATS del empleador.
 
 Reglas:
-1. "tailored_subtitle": Subtítulo conciso de 1 línea con el rol objetivo y las 4-5 tecnologías clave de la oferta (Ej: "Senior Frontend Developer | Next.js 16 • React 19 • TypeScript • AWS Cloud").
-2. "tailored_profile_paragraphs": Un párrafo consolidado de 90-120 palabras que presente a Andrés como la solución directa para ${job.company}. Debe incluir naturalmente las tecnologías requeridas (${job.tech_stack?.join(', ')}) y conectar con sus logros de Sofia Plus (5M+ usuarios), BFF en Go, o Cloud según lo que pida la oferta.
+1. "tailored_subtitle": Subtítulo conciso de 1 línea con el rol objetivo y las 4-5 tecnologías clave de la oferta (Ej: "Frontend Developer | Next.js • React • TypeScript • Node.js & PostgreSQL").
+2. "tailored_profile_paragraphs": Un párrafo consolidado de 90-120 palabras que presente a Andrés como la solución directa para ${job.company}. Debe incluir naturalmente las tecnologías requeridas (${job.tech_stack?.join(', ')}) y conectar con sus logros en SENA (ecosistema Betowa / Sofia Plus y LMS Zajuna) y Servitel según lo que pida la oferta.
    - Si la oferta es en inglés o internacional, redacta el summary en INGLÉS.
    - Si la oferta es 100% en español, redacta el summary en ESPAÑOL.
 3. "highlighted_skills": Objeto reordenando el stack de frontend para destacar primero las tecnologías que pide la oferta.
 
 Devuelve un JSON estrictamente con esta estructura:
 {
-  "tailored_subtitle": "Senior Frontend Developer | Next.js 16 • React 19 • TypeScript • Cloud",
+  "tailored_subtitle": "Frontend Developer | Next.js • React • TypeScript • Node.js & PostgreSQL",
   "tailored_profile_paragraphs": [
-    "Mechatronics Engineer and Senior Frontend Developer with +3 years of enterprise frontend engineering..."
+    "Frontend & Full Stack Developer (Mechatronics Engineer) with 4+ years of software engineering experience..."
   ],
   "top_ats_keywords_injected": ["keyword1", "keyword2", "keyword3"]
 }
@@ -171,7 +173,7 @@ Devuelve un JSON estrictamente con esta estructura:
   async generateCoverLetter(job, userProfile) {
     const prompt = `
 Eres un consultor ejecutivo de carrera para ingenieros de software senior.
-Escribe una Carta de Presentación (Cover Letter) memorable, rigurosa y convincente para que Andrés Eduardo Brochero se postule a la vacante:
+Escribe una Carta de Presentación (Cover Letter) memorable, rigurosa y convincente para que Andrés Eduardo Brochero Álvarez se postule a la vacante:
 
 Empresa: ${job.company}
 Puesto: ${job.title}
@@ -179,21 +181,20 @@ Requisitos / Stack: ${job.tech_stack?.join(', ')}
 Modalidad: ${job.modality || 'Remoto'}
 
 Candidato:
-Nombre: Andrés Eduardo Brochero
-Título: Senior Frontend Developer & Development Analyst
-Contacto: andresaws9401@gmail.com | +57 312 508 6035 | GitHub: https://github.com/aebrochero
-Inglés: C1 Advanced / Fluent
+Nombre: Andrés Eduardo Brochero Álvarez
+Título: Frontend & Full Stack Developer (Next.js, React, TypeScript, Tailwind CSS, Node.js, PostgreSQL)
+Contacto: aebrochero@utp.edu.co | +57 312 508 6035 | LinkedIn: https://www.linkedin.com/in/aebrochero/ | GitHub: https://github.com/aebrochero
+Inglés: Full Professional Proficiency
 
-Repositorios de soporte:
-- admin-betowa (Next.js 16, React 19, BFF con microservicios Go, RBAC, Playwright)
-- oferta-sofiaplus (Plataforma pública nacional para 5M+ usuarios, WCAG 2.1 AA LSC engine, Core Web Vitals)
-- seleccion-betowa (Motor reactivo de pruebas y evaluación de aspirantes con Framer Motion)
-- libs/btw_web_lib_auth (Criptografía Web Crypto API, sesión sincronizada entre aplicaciones)
-- Cloud (AWS EC2, S3, CloudFront CDN, GCP, Nginx, Docker)
+Experiencia clave de soporte:
+- SENA — Frontend Developer (Feb 2025 – Actualidad): Desarrollo de Oferta Sofia Plus, Admin Betowa y Selección Betowa con Next.js (App Router, Server Actions, SSR), React, TypeScript, Tailwind CSS, Node.js, PostgreSQL, accesibilidad WCAG 2.2 y testing con Playwright/Vitest.
+- SENA — Desarrollador Back-End (Feb 2024 – Dic 2024): Plugins y módulos para LMS Zajuna (PHP/Moodle), analítica de datos académicos y administración PostgreSQL.
+- Servitel — Desarrollador de Software (Mar 2021 – Feb 2024): Desarrollo PHP, administración de bases de datos MySQL, servidores de desarrollo en Google Cloud (GCP) e implementación de GLPI.
+- Cloud & DevOps (1 año): Google Cloud Platform (GCP), AWS, Docker y GitLab CI/CD.
 
 Directrices:
 1. Idioma: Si la vacante o empresa es global/en inglés, escribe en INGLÉS impecable y profesional. Si es local en español, escribe en ESPAÑOL.
-2. Conexión de valor demostrable: Explicar cómo su experiencia arquitectando capas BFF con microservicios Go, construyendo plataformas de alto tráfico para 5M+ usuarios (Sofia Plus), liderando matrices de calidad/riesgo y gestionando infraestructura en AWS/GCP resolverá de inmediato los desafíos técnicos de ${job.company}.
+2. Conexión de valor demostrable: Explicar cómo su experiencia construyendo el ecosistema Betowa / Sofia Plus en el SENA, integrando Node.js y PostgreSQL, asegurando accesibilidad WCAG 2.2 con testing automatizado (Playwright) y gestionando infraestructura en GCP/AWS resolverá de inmediato los desafíos técnicos de ${job.company}.
 3. Tono: Seguro, analítico, enfocado en entrega de producto escalable, calidad de código (85%+ coverage) y excelencia operativa.
 4. Formato: Encabezado formal, introducción persuasiva, dos párrafos de logros técnicos con métricas, llamada a la acción clara para agendar una entrevista, y cierre profesional.
 
