@@ -8,6 +8,7 @@ import { CvTailor } from './src/cv-tailor.js';
 import { JobReporter } from './src/reporter.js';
 import { JobDeduplicator } from './src/job-key.js';
 import { JobTracker } from './src/tracker.js';
+import { purgeOldCvFolders } from './src/cleanup.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -26,6 +27,7 @@ async function main() {
   const geminiModel = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
   const minMatchScore = parseInt(process.env.MIN_MATCH_SCORE || '80', 10);
   const maxJobsPerPortal = parseInt(process.env.MAX_JOBS_PER_PORTAL || '5', 10);
+  const cvRetentionDays = parseInt(process.env.CV_RETENTION_DAYS || '15', 10);
 
   if (!scraperApiKey || scraperApiKey === 'tu_scraper_api_key_aqui') {
     console.warn('⚠️  [AVISO]: SCRAPER_API_KEY no configurada o usa el valor por defecto.');
@@ -46,9 +48,17 @@ async function main() {
   const profile = JSON.parse(fs.readFileSync(profilePath, 'utf-8'));
   const sources = JSON.parse(fs.readFileSync(sourcesPath, 'utf-8'));
 
-  // 3. Preparar directorio de salida semanal
+  // 3. Depurar carpetas de CVs obsoletas (> 15 días) y preparar directorio semanal
+  const outputRootDir = path.join(__dirname, 'output');
+  const { removed: removedFolders } = purgeOldCvFolders(outputRootDir, cvRetentionDays);
+  if (removedFolders.length > 0) {
+    console.log(`🧹 Carpetas de CVs obsoletas eliminadas (> ${cvRetentionDays} días): ${removedFolders.map((f) => f.name).join(', ')}\n`);
+  } else {
+    console.log(`🧹 Depurador de CVs: no hay carpetas con más de ${cvRetentionDays} días de antigüedad.\n`);
+  }
+
   const todayStr = new Date().toISOString().split('T')[0];
-  const outputWeekDir = path.join(__dirname, 'output', `semana-${todayStr}`);
+  const outputWeekDir = path.join(outputRootDir, `semana-${todayStr}`);
   if (!fs.existsSync(outputWeekDir)) {
     fs.mkdirSync(outputWeekDir, { recursive: true });
   }

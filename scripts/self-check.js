@@ -88,6 +88,42 @@ async function testSuite() {
   if (fs.existsSync(tempTrackerPath)) fs.unlinkSync(tempTrackerPath);
   console.log('  ✓ Application Tracker CSV & Ciclo de Vida: OK');
 
+  // 6. Validar Depurador de Carpetas de CVs (> 15 días)
+  const { purgeOldCvFolders } = await import('../src/cleanup.js');
+  const tempCleanupDir = path.resolve(__dirname, '..', 'output', '__test_cleanup__');
+  try {
+    const oldFolder = path.join(tempCleanupDir, 'semana-2026-10-01');
+    const boundaryFolder = path.join(tempCleanupDir, 'semana-2026-11-09');
+    const recentFolder = path.join(tempCleanupDir, 'semana-2026-11-20');
+    const otherFolder = path.join(tempCleanupDir, 'other-folder');
+    const keepFile = path.join(tempCleanupDir, 'keep.txt');
+
+    fs.mkdirSync(oldFolder, { recursive: true });
+    fs.writeFileSync(path.join(oldFolder, 'CV_Dummy.docx'), 'dummy');
+    fs.mkdirSync(boundaryFolder, { recursive: true });
+    fs.mkdirSync(recentFolder, { recursive: true });
+    fs.mkdirSync(otherFolder, { recursive: true });
+    fs.writeFileSync(keepFile, 'keep');
+
+    const { removed, kept } = purgeOldCvFolders(
+      tempCleanupDir,
+      15,
+      new Date('2026-11-24T12:00:00Z')
+    );
+
+    assert.strictEqual(removed.length, 1, 'Debe eliminar exactamente 1 carpeta > 15 días');
+    assert.strictEqual(removed[0].name, 'semana-2026-10-01');
+    assert.strictEqual(kept.length, 2, 'Debe conservar las 2 carpetas semanales <= 15 días');
+    assert.strictEqual(fs.existsSync(oldFolder), false, 'La carpeta vieja debe haberse eliminado');
+    assert.strictEqual(fs.existsSync(boundaryFolder), true, 'Carpeta con exactamente 15 días se conserva');
+    assert.strictEqual(fs.existsSync(recentFolder), true, 'Carpeta reciente se conserva');
+    assert.strictEqual(fs.existsSync(otherFolder), true, 'Otras carpetas sin patrón semanal se conservan');
+    assert.strictEqual(fs.existsSync(keepFile), true, 'Archivos sueltos se conservan');
+    console.log('  ✓ Depurador de Carpetas de CVs (> 15 días): OK');
+  } finally {
+    fs.rmSync(tempCleanupDir, { recursive: true, force: true });
+  }
+
   console.log('✅ Todos los checks pasaron exitosamente.');
 }
 
