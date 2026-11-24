@@ -16,7 +16,7 @@ async function main() {
   console.log('\n========================================================================');
   console.log('🤖 JOB HUNTER & ATS CV TAILOR AUTOMATION');
   console.log('   Candidato: Andrés Eduardo Brochero');
-  console.log('   Rol: Senior Frontend Developer & Development Analyst (Next.js 16/React 19)');
+  console.log('   Rol: Senior Frontend Developer & AI Engineer (Next.js 16 / React 19 / LLMs)');
   console.log('   Bilingüe: C1 Advanced English | AWS & GCP Cloud');
   console.log('========================================================================\n');
 
@@ -73,10 +73,11 @@ async function main() {
     try {
       let rawContent = '';
 
-      if (portal.id === 'linkedin') {
-        console.log(`   ⚡ Utilizando LinkedIn Guest API (sin consumo de créditos ScraperAPI)...`);
+      if (portal.id === 'linkedin' || portal.id === 'linkedin_ai') {
+        const linkedInKeywords = portal.id === 'linkedin_ai' ? 'AI Engineer' : 'Frontend Developer';
+        console.log(`   ⚡ Utilizando LinkedIn Guest API (${linkedInKeywords}, sin consumo de créditos ScraperAPI)...`);
         const guestJobs = await scraper.searchLinkedInGuest({
-          keywords: 'Frontend Developer',
+          keywords: linkedInKeywords,
           location: 'Colombia',
           remoteOnly: true,
           limit: maxJobsPerPortal * 2,
@@ -95,21 +96,15 @@ async function main() {
       } else if (portal.type === 'json_api') {
         const res = await scraper.fetchUrl(portal.url, { useScraperApi: false });
         if (res.type === 'json' && Array.isArray(res.data)) {
-          const frontendJobs = res.data
+          const targetJobRegex = /\b(frontend|react|next(\.js)?|ai|llm|llms|agent|agents|genai|generative|machine learning|artificial intelligence)\b/i;
+          const matchedJobs = res.data
             .filter((j) => {
-              const tags = (j.tags || []).join(' ').toLowerCase();
-              const pos = (j.position || '').toLowerCase();
-              return (
-                pos.includes('frontend') ||
-                pos.includes('react') ||
-                pos.includes('next') ||
-                tags.includes('frontend') ||
-                tags.includes('react') ||
-                tags.includes('next.js')
-              );
+              const tags = (j.tags || []).join(' ');
+              const pos = j.position || '';
+              return targetJobRegex.test(pos) || targetJobRegex.test(tags);
             })
             .slice(0, 10);
-          rawContent = JSON.stringify(frontendJobs);
+          rawContent = JSON.stringify(matchedJobs);
         }
       } else {
         const res = await scraper.fetchUrl(portal.url, {

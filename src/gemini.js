@@ -65,9 +65,9 @@ export class GeminiProcessor {
    */
   async parseAndScoreJobs(rawContent, sourceName, userProfile, limit = 5) {
     const prompt = `
-Eres un reclutador técnico senior y experto en sistemas ATS (Workday, Greenhouse, Lever, Taleo) especializado en ingeniería Frontend y Fullstack moderna (React 19, Next.js 16, TypeScript, Cloud).
+Eres un reclutador técnico senior y experto en sistemas ATS (Workday, Greenhouse, Lever, Taleo) especializado en ingeniería Frontend, Fullstack moderna e Ingeniería de IA Aplicada (React 19, Next.js 16, TypeScript, AI Agents, LLMs, MCP, Cloud).
 
-Tu misión es analizar el siguiente contenido raspado de "${sourceName}", extraer únicamente las ofertas laborales relevantes (Frontend Developer, React/Next.js Engineer, Fullstack JS, Frontend Lead/Architect), y evaluar su afinidad con el perfil del candidato.
+Tu misión es analizar el siguiente contenido raspado de "${sourceName}", extraer únicamente las ofertas laborales relevantes (Frontend Developer, React/Next.js Engineer, Fullstack JS, Frontend Lead/Architect, AI Engineer, Applied AI Engineer, AI Agents / LLM Engineer), y evaluar su afinidad con el perfil del candidato.
 
 === PERFIL DEL CANDIDATO (ANDRÉS EDUARDO BROCHERO) ===
 ${JSON.stringify(userProfile, null, 2)}
@@ -82,7 +82,7 @@ ${rawContent.slice(0, 30000)}
    - Eligibility Gate: Andrés reside en Colombia y está disponible para Remoto Global o Relocalización. Si la oferta exige taxativamente ciudadanía extranjera estricta o clearance sin patrocinio (ej: "US Citizen only", "Active security clearance required", "Only EU residents"), clasifica "eligibility_gate": "FAIL". Si admite remoto internacional, Colombia o patrocina, clasifica "PASS".
    - Language Gate: Andrés domina Español (Nativo) e Inglés (C1 Avanzado). Si la oferta exige un idioma no dominado (Alemán, Francés, etc.), clasifica "language_gate": "FAIL". Si requiere Inglés o Español, clasifica "PASS".
    - Si cualquiera de los Hard Gates es FAIL, el "match_score" no debe superar 35 y se debe advertir en "hard_gate_note".
-4. Para cada vacante viable, calcula un puntaje de afinidad (match_score de 0 a 100) evaluando los requisitos contra las fortalezas de Andrés (Senior Frontend, React 19, Next.js 16 App Router, TypeScript 6, Tailwind CSS 4, BFF con Go, AWS/GCP, accesibilidad WCAG 2.1 AA, inglés C1 avanzado).
+4. Para cada vacante viable, calcula un puntaje de afinidad (match_score de 0 a 100) evaluando los requisitos contra las fortalezas de Andrés (Senior Frontend, React 19, Next.js 16 App Router, TypeScript 6, Tailwind CSS 4, AI Engineering: AI Agents, Custom Agent Skills, MCP, Google Gemini API, Cursor, Google Antigravity, Spec-Driven Development, BFF con Node.js/Go, AWS/GCP, accesibilidad WCAG 2.1/2.2, inglés C1 avanzado).
 5. Identifica las palabras clave ATS críticas que el filtro del empleador exigirá.
 6. Devuelve ÚNICAMENTE un array JSON con el siguiente esquema:
 
@@ -142,6 +142,7 @@ Modalidad: ${job.modality || 'Remoto'}
   * Admin Betowa: dashboards administrativos modulares, tablas de datos, editores rich-text (Lexical & TipTap) y control de acceso basado en roles (RBAC).
   * Selección Betowa: motor de evaluación cronometrado de 20 preguntas con estado en tiempo real y animaciones fluidas (Framer Motion).
   * Accesibilidad WCAG 2.2, Core Web Vitals, pruebas E2E con Playwright, Vitest/Jest/Testing Library, GitLab CI/CD, e integración Full Stack con Node.js Server Actions, REST APIs y PostgreSQL.
+- Especialización y Experiencia en AI Engineering (1.5 años): Diseño y supervisión de AI Agents, Custom Agent Skills, integración de LLMs con Google Gemini API, MCP (Model Context Protocol), Spec-Driven Development (SDD), Cursor y Google Antigravity aplicando mejores prácticas de ingeniería.
 - Desarrollador Back-End en SENA (Feb 2024 – Dic 2024): Plataforma LMS Zajuna (creación de plugins y módulos en PHP/Moodle, desarrollo web de análisis de datos para instructores y aprendices, bases de datos PostgreSQL y documentación técnica).
 - Desarrollador de Software en Servitel (Mar 2021 – Feb 2024, 3 años): Desarrollo PHP, administración de bases de datos MySQL (PhpMyAdmin), implementación de GLPI, administración de servidores de desarrollo e infraestructura en Google Cloud (GCP) y portales WordPress.
 - Educación: Ingeniero en Mecatrónica — Universidad Tecnológica de Pereira (UTP).

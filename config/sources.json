@@ -91,6 +91,61 @@
       "category": "Startups & Tech",
       "use_scraper_api": true,
       "render": true
+    },
+    {
+      "id": "remoteok_ai",
+      "name": "Remote OK (AI)",
+      "type": "json_api",
+      "url": "https://remoteok.com/api?tag=ai",
+      "category": "Remote Global - AI",
+      "use_scraper_api": false
+    },
+    {
+      "id": "getonbrd_ai",
+      "name": "Get on Board (AI)",
+      "type": "html_scraper",
+      "url": "https://www.getonbrd.com/jobs/machine-learning-ai?remote=true",
+      "category": "Latam & Remote - AI",
+      "use_scraper_api": true,
+      "render": false
+    },
+    {
+      "id": "himalayas_ai",
+      "name": "Himalayas (AI Engineer)",
+      "type": "html_scraper",
+      "url": "https://himalayas.app/jobs/ai-engineer",
+      "category": "Remote Global - AI",
+      "use_scraper_api": true,
+      "render": false
+    },
+    {
+      "id": "linkedin_ai",
+      "name": "LinkedIn Jobs (AI Engineer)",
+      "type": "html_scraper",
+      "url": "https://www.linkedin.com/jobs/search?keywords=AI%20Engineer&location=Colombia&f_TPR=r604800&f_WT=2",
+      "category": "Colombia & Remote - AI",
+      "use_scraper_api": true,
+      "country_code": "co",
+      "render": false
+    },
+    {
+      "id": "indeed_ai",
+      "name": "Indeed (AI Engineer)",
+      "type": "html_scraper",
+      "url": "https://co.indeed.com/jobs?q=AI+Engineer&fromage=7",
+      "category": "Colombia & Latam - AI",
+      "use_scraper_api": true,
+      "country_code": "co",
+      "render": false
+    },
+    {
+      "id": "wellfound_ai",
+      "name": "Wellfound (AI Engineer)",
+      "type": "html_scraper",
+      "url": "https://wellfound.com/role/l/ai-engineer/remote",
+      "category": "Startups & Tech - AI",
+      "use_scraper_api": true,
+      "render": true
     }
   ],
   "companies": [
@@ -151,6 +206,24 @@
     {
       "name": "Platzi",
       "careers_url": "https://jobs.lever.co/platzi",
+      "use_scraper_api": true,
+      "render": false
+    },
+    {
+      "name": "Mercado Libre (AI)",
+      "careers_url": "https://mercadolibre.eightfold.ai/careers?query=ai+engineer",
+      "use_scraper_api": true,
+      "render": true
+    },
+    {
+      "name": "Globant (AI)",
+      "careers_url": "https://career.globant.com/en/search/?q=AI%20Engineer",
+      "use_scraper_api": true,
+      "render": true
+    },
+    {
+      "name": "Rappi (AI)",
+      "careers_url": "https://jobs.lever.co/rappi?query=ai",
       "use_scraper_api": true,
       "render": false
     }

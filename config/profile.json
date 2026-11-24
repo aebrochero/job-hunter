@@ -1,6 +1,6 @@
 {
   "name": "Andrés Eduardo Brochero Álvarez",
-  "title": "Frontend Developer | Next.js, React, TypeScript, Tailwind CSS | Full Stack with Node.js & PostgreSQL | Testing (Playwright) | Cloud (AWS/GCP, 1 yr)",
+  "title": "Frontend Developer & AI Engineer | Next.js, React, TypeScript, Tailwind CSS | Full Stack with Node.js & PostgreSQL | AI Agents & LLMs | Testing (Playwright) | Cloud (AWS/GCP, 1 yr)",
   "motto": "Be the senior dev you needed when starting out",
   "location": "Pereira, Risaralda, Colombia (Open to Remote, Hybrid & On-site)",
   "phone": "+57 312 508 6035",
@@ -15,7 +15,11 @@
     "Senior Frontend Developer",
     "Full Stack Developer (Next.js / Node.js / PostgreSQL)",
     "React / Next.js Engineer",
-    "Software Developer"
+    "Software Developer",
+    "AI Engineer",
+    "Applied AI Engineer",
+    "AI Agents / LLM Engineer",
+    "Frontend & AI Engineer"
   ],
   "experience_years": 4,
   "top_skills": [
@@ -23,7 +27,8 @@
     "React.js",
     "Next.js",
     "TypeScript",
-    "Node.js"
+    "Node.js",
+    "AI Engineering (Agents & LLMs)"
   ],
   "core_tech_stack": [
     "Next.js (App Router, Server Actions, Route Handlers, SSR)",
@@ -149,6 +154,14 @@
     "ScraperAPI",
     "PowerShell",
     "Cronjobs",
+    "AI Engineer",
+    "AI Agents",
+    "LLM Integration",
+    "Prompt Engineering",
+    "MCP (Model Context Protocol)",
+    "Spec-Driven Development (SDD)",
+    "Cursor",
+    "Google Antigravity",
     "English Full Professional Proficiency"
   ],
   "languages": {
