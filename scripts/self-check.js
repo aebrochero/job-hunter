@@ -50,6 +50,44 @@ async function testSuite() {
   assert.ok(fs.existsSync(baseCvPath), 'El archivo base CV_ATS_Base.docx debe existir');
   console.log('  ✓ Configuración de Perfil y CV Base: OK');
 
+  // 4. Validar Deduplicador Determinístico
+  const { makeJobKey, JobDeduplicator } = await import('../src/job-key.js');
+  const key1 = makeJobKey('Mercado Libre, S.A.', 'Senior Frontend Engineer (Next.js/React)');
+  const key2 = makeJobKey('Mercado Libre, S.A.', 'Senior Frontend Engineer (Next.js/React)');
+  assert.strictEqual(key1, key2, 'Mismo input debe generar idéntica clave canónica');
+  assert.ok(/^[a-z0-9-]+_[a-z0-9-]+$/.test(key1), `La clave debe ser canónica: ${key1}`);
+
+  const tempDedupePath = 'output/test_seen_jobs.json';
+  const dedupe = new JobDeduplicator(tempDedupePath);
+  dedupe.add('Mercado Libre', 'Senior Frontend Developer', 'https://meli.com/job/123');
+  assert.strictEqual(dedupe.has('Mercado Libre', 'Senior Frontend Developer'), true, 'Debe identificar vacante vista');
+  assert.strictEqual(dedupe.has('Mercado Libre', 'Backend Java'), false, 'No debe colisionar con otra vacante');
+  if (fs.existsSync(tempDedupePath)) fs.unlinkSync(tempDedupePath);
+  console.log('  ✓ Deduplicador Determinístico (SHA-1): OK');
+
+  // 5. Validar Application Tracker CSV
+  const { JobTracker } = await import('../src/tracker.js');
+  const tempTrackerPath = 'output/test_tracker.csv';
+  const tracker = new JobTracker(tempTrackerPath);
+  tracker.recordDraftedJob({
+    company: 'Globant',
+    title: 'Lead Frontend Engineer',
+    match_score: 95,
+    match_rationale: 'Fuerte coincidencia en Next.js y React 19',
+    deadline: '2026-11-01',
+  }, { cvPath: 'CV_Test.docx' });
+
+  const rows = tracker.loadRows();
+  assert.strictEqual(rows.length, 1, 'Debe contener 1 registro');
+  assert.strictEqual(rows[0].company, 'Globant');
+  assert.strictEqual(rows[0].status, 'drafted');
+
+  tracker.updateStatus('Globant', 'Lead Frontend', 'applied', 'Postulado por portal oficial');
+  const updatedRows = tracker.loadRows();
+  assert.strictEqual(updatedRows[0].status, 'applied');
+  if (fs.existsSync(tempTrackerPath)) fs.unlinkSync(tempTrackerPath);
+  console.log('  ✓ Application Tracker CSV & Ciclo de Vida: OK');
+
   console.log('✅ Todos los checks pasaron exitosamente.');
 }
 

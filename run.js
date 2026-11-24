@@ -6,6 +6,8 @@ import { JobScraper } from './src/scraper.js';
 import { GeminiProcessor } from './src/gemini.js';
 import { CvTailor } from './src/cv-tailor.js';
 import { JobReporter } from './src/reporter.js';
+import { JobDeduplicator } from './src/job-key.js';
+import { JobTracker } from './src/tracker.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -56,6 +58,8 @@ async function main() {
   const gemini = new GeminiProcessor(geminiApiKey, geminiModel);
   const tailor = new CvTailor(baseCvPath);
   const reporter = new JobReporter(outputWeekDir);
+  const deduplicator = new JobDeduplicator(path.join(__dirname, 'output', 'seen_jobs.json'));
+  const tracker = new JobTracker(path.join(__dirname, 'job_search_tracker.csv'));
 
   const allFoundJobs = [];
 
@@ -69,7 +73,26 @@ async function main() {
     try {
       let rawContent = '';
 
-      if (portal.type === 'json_api') {
+      if (portal.id === 'linkedin') {
+        console.log(`   ⚡ Utilizando LinkedIn Guest API (sin consumo de créditos ScraperAPI)...`);
+        const guestJobs = await scraper.searchLinkedInGuest({
+          keywords: 'Frontend Developer',
+          location: 'Colombia',
+          remoteOnly: true,
+          limit: maxJobsPerPortal * 2,
+        });
+
+        // Filtrar por deduplicador antes de llamar a la IA
+        const freshJobs = guestJobs.filter((g) => !deduplicator.has(g.company, g.title, g.url));
+        if (freshJobs.length === 0) {
+          console.log(`   ℹ️ Todas las vacantes encontradas en LinkedIn ya fueron procesadas anteriormente.`);
+          continue;
+        }
+
+        rawContent = freshJobs
+          .map((g) => `PUESTO: ${g.title}\nEMPRESA: ${g.company}\nUBICACIÓN: ${g.location}\nURL: ${g.url}\nFECHA: ${g.posted_date}`)
+          .join('\n\n---\n\n');
+      } else if (portal.type === 'json_api') {
         const res = await scraper.fetchUrl(portal.url, { useScraperApi: false });
         if (res.type === 'json' && Array.isArray(res.data)) {
           const frontendJobs = res.data
@@ -107,7 +130,12 @@ async function main() {
       console.log(`   ✅ Vacantes identificadas: ${parsedJobs.length}`);
 
       for (const j of parsedJobs) {
-        console.log(`      - [${j.match_score}% Match] ${j.title} en ${j.company}`);
+        if (deduplicator.has(j.company, j.title, j.url)) {
+          console.log(`      - [Deduplicado] ${j.title} en ${j.company} ya fue evaluada previamente.`);
+          continue;
+        }
+        console.log(`      - [${j.match_score}% Match] ${j.title} en ${j.company} (Gates: Eligibility=${j.eligibility_gate || 'PASS'}, Lang=${j.language_gate || 'PASS'})`);
+        deduplicator.add(j.company, j.title, j.url, { match_score: j.match_score });
         allFoundJobs.push(j);
       }
     } catch (err) {
@@ -138,7 +166,12 @@ async function main() {
       console.log(`   ✅ Vacantes identificadas: ${parsedJobs.length}`);
 
       for (const j of parsedJobs) {
-        console.log(`      - [${j.match_score}% Match] ${j.title}`);
+        if (deduplicator.has(j.company, j.title, j.url)) {
+          console.log(`      - [Deduplicado] ${j.title} en ${j.company} ya fue evaluada previamente.`);
+          continue;
+        }
+        console.log(`      - [${j.match_score}% Match] ${j.title} (Gates: Eligibility=${j.eligibility_gate || 'PASS'}, Lang=${j.language_gate || 'PASS'})`);
+        deduplicator.add(j.company, j.title, j.url, { match_score: j.match_score });
         allFoundJobs.push(j);
       }
     } catch (err) {
@@ -157,7 +190,7 @@ async function main() {
   for (const job of highMatchJobs) {
     console.log(`📄 Personalizando CV ATS para: ${job.company} - ${job.title} (${job.match_score}% Match)...`);
     try {
-      // 1. Gemini adapta el professional summary y extrae keywords ATS
+      // 1. Gemini adapta el professional summary y extrae keywords ATS con Factual Grounding Audit
       const tailoredData = await gemini.tailorCvProfile(job, profile);
       const cvPath = await tailor.generateTailoredCv(job, tailoredData, outputWeekDir);
       job.cv_path = cvPath;
@@ -168,19 +201,43 @@ async function main() {
       const clPath = tailor.saveCoverLetter(job, coverLetterData, outputWeekDir);
       job.cover_letter_path = clPath;
       console.log(`   ✉️ Carta generada: ${path.basename(clPath)}`);
+
+      // 3. Registrar en Application Tracker CSV
+      tracker.recordDraftedJob(job, { cvPath, coverLetterPath: clPath });
     } catch (err) {
       console.error(`   ❌ Error personalizando para ${job.company}: ${err.message}`);
     }
   }
 
-  // 5. Generar reporte consolidado
-  const { mdPath, htmlPath } = reporter.generateWeeklyReport(allFoundJobs, minMatchScore);
+  // Guardar estado de deduplicación
+  deduplicator.save();
+
+  // 5. Generar reporte consolidado y dashboard
+  const { mdPath, htmlPath, dashboardPath } = reporter.generateWeeklyReport(allFoundJobs, minMatchScore);
+
+  // 6. Alertas de seguimiento del Application Tracker
+  const silentApps = tracker.getSilentApplications(10);
+  if (silentApps.length > 0) {
+    console.log('\n📬 [ALERTAS DE SEGUIMIENTO - FOLLOW-UPS PENDIENTES]:');
+    for (const app of silentApps) {
+      console.log(`   ⚠️ ${app.company} (${app.role}): ${app.days_quiet} días sin respuesta desde su postulación.`);
+    }
+  }
+
+  const urgentDrafts = tracker.getUrgentDrafts(7);
+  if (urgentDrafts.length > 0) {
+    console.log('\n🔥 [ALERTAS DE FECHAS LÍMITE PRÓXIMAS]:');
+    for (const app of urgentDrafts) {
+      console.log(`   🔥 ${app.company} (${app.role}): Quedan ${app.days_remaining} días para la fecha límite (${app.deadline}).`);
+    }
+  }
 
   console.log('\n========================================================================');
   console.log('🎉 PROCESO COMPLETADO CON ÉXITO');
   console.log(`📁 Carpeta de entrega: ${outputWeekDir}`);
   console.log(`📊 Reporte Markdown:  ${path.basename(mdPath)}`);
   console.log(`🌐 Reporte HTML:      ${path.basename(htmlPath)}`);
+  console.log(`📈 Dashboard Global:  ${dashboardPath}`);
   console.log('========================================================================\n');
 }
 

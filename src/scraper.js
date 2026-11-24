@@ -122,4 +122,109 @@ export class JobScraper {
     const topLinks = links.slice(0, 30).join('\n');
     return `${topLinks ? `### ENLACES DE VACANTES DETECTADOS:\n${topLinks}\n\n### CONTENIDO DE LA PÁGINA:\n` : ''}${text.slice(0, 35000)}`;
   }
+
+  /**
+   * Búsqueda directa en LinkedIn usando la API pública de invitados (jobs-guest)
+   * Sin login, ultra ligera, con fallback transparente a ScraperAPI si hay rate limiting (HTTP 429)
+   */
+  async searchLinkedInGuest(options = {}) {
+    const {
+      keywords = 'Frontend Developer',
+      location = 'Colombia',
+      remoteOnly = true,
+      jobAgeDays = 7,
+      page = 1,
+      limit = 10,
+    } = options;
+
+    const params = new URLSearchParams({
+      keywords,
+      location,
+      start: String((page - 1) * 10),
+    });
+
+    // f_WT=2 corresponde a Remote en LinkedIn
+    if (remoteOnly) {
+      params.append('f_WT', '2');
+    }
+
+    // f_TPR define la antigüedad de la publicación
+    if (jobAgeDays) {
+      const seconds = jobAgeDays * 86400;
+      params.append('f_TPR', `r${seconds}`);
+    }
+
+    const guestUrl = `https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?${params.toString()}`;
+
+    let html = '';
+    try {
+      // 1. Intentar petición directa con cabecera de navegador
+      const res = await this.fetchUrl(guestUrl, { useScraperApi: false, timeout: 15000 });
+      html = res.data;
+    } catch (err) {
+      console.warn(`   ⚠️ LinkedIn guest endpoint directo limitado o no disponible (${err.message}). Activando fallback ScraperAPI...`);
+      // 2. Fallback a ScraperAPI para garantizar la disponibilidad
+      const res = await this.fetchUrl(guestUrl, { useScraperApi: true, timeout: 35000 });
+      html = res.data;
+    }
+
+    if (!html || typeof html !== 'string') return [];
+
+    const $ = cheerio.load(html);
+    const jobs = [];
+
+    $('li').each((_, el) => {
+      const title = $(el).find('.base-search-card__title').text().trim().replace(/\s+/g, ' ');
+      let company = $(el).find('.base-search-card__subtitle a').text().trim() ||
+                    $(el).find('.base-search-card__subtitle').text().trim();
+      company = company.replace(/\s+/g, ' ');
+      const jobLocation = $(el).find('.job-search-card__location').text().trim().replace(/\s+/g, ' ');
+      let link = $(el).find('a.base-card__full-link').attr('href') || '';
+      if (link) {
+        link = link.split('?')[0]; // Limpiar tracking params
+      }
+      const date = $(el).find('time').attr('datetime') || $(el).find('time').text().trim();
+      const idMatch = link.match(/\/(\d{6,})/);
+      const id = idMatch ? idMatch[1] : null;
+
+      if (title && (company || link)) {
+        jobs.push({
+          id,
+          title,
+          company: company || 'Empresa Confidencial',
+          location: jobLocation || location,
+          url: link || (id ? `https://www.linkedin.com/jobs/view/${id}` : ''),
+          posted_date: date,
+          source: 'LinkedIn (Guest API)',
+        });
+      }
+    });
+
+    return limit ? jobs.slice(0, limit) : jobs;
+  }
+
+  /**
+   * Obtiene la descripción detallada de un empleo de LinkedIn vía jobs-guest
+   */
+  async getLinkedInJobDetailGuest(jobIdOrUrl) {
+    let jobId = jobIdOrUrl;
+    if (typeof jobIdOrUrl === 'string' && jobIdOrUrl.includes('linkedin.com')) {
+      const match = jobIdOrUrl.match(/(\d{6,})/);
+      if (match) jobId = match[1];
+    }
+
+    const detailUrl = `https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/${jobId}`;
+
+    let html = '';
+    try {
+      const res = await this.fetchUrl(detailUrl, { useScraperApi: false, timeout: 15000 });
+      html = res.data;
+    } catch {
+      const res = await this.fetchUrl(detailUrl, { useScraperApi: true, timeout: 30000 });
+      html = res.data;
+    }
+
+    return this.cleanHtmlToText(html);
+  }
 }
+

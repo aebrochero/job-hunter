@@ -128,6 +128,10 @@ export class JobReporter {
     const htmlPath = path.join(this.outputDir, `Reporte_Semanal_${dateStr}.html`);
     fs.writeFileSync(htmlPath, html, 'utf-8');
 
-    return { mdPath, htmlPath };
+    // Mantener también dashboard.html en la raíz de output para acceso rápido
+    const dashboardPath = path.join(path.dirname(this.outputDir), 'dashboard.html');
+    fs.writeFileSync(dashboardPath, html, 'utf-8');
+
+    return { mdPath, htmlPath, dashboardPath };
   }
 }
